@@ -1,34 +1,54 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { ActivityIndicator, Text, View } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import {NavigationContainer} from '@react-navigation/native';
 import {createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import Cadastro from '../screens/cadastro';
-import listaUsuarios from '../screens/listaUsuarios';
-import login from '../screens/login';
+import ListaUsuarios from '../screens/listaUsuarios';
+import Login from '../screens/login';
 
 const Stack = createNativeStackNavigator();
 
 export default function StackNavigator() {
+  const [usuario, setUsuario] = useState(undefined);
+
+  useEffect(() => {
+    async function carregarSessao() {
+      try {
+        const sessaoSalva = await AsyncStorage.getItem('usuario');
+        setUsuario(sessaoSalva ? JSON.parse(sessaoSalva) : null);
+      } catch (erro) {
+        setUsuario(null);
+      }
+    }
+
+    carregarSessao();
+  }, []);
+
+  if (usuario === undefined) {
+    return (
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+        <ActivityIndicator size="large" />
+        <Text>Verificando sessão...</Text>
+      </View>
+    );
+  }
+
   return (
     <NavigationContainer>
-      <Stack.Navigator>
-      
-      <Stack.Screen name="login" 
-        component={login} />
+      <Stack.Navigator initialRouteName={usuario ? 'Home' : 'login'}>
+        <Stack.Screen name="login" component={Login} />
         
         <Stack.Screen name="Cadastro" component={Cadastro} />
 
-        <Stack.Screen name="listaUsuarios" 
-        component={listaUsuarios} />
-      
+        <Stack.Screen
+          name="Home"
+          component={ListaUsuarios}
+          initialParams={{ usuario }}
+        />
       </Stack.Navigator>
-      
-     
-
-
     </NavigationContainer>
-
 );
 }

@@ -1,4 +1,5 @@
 import {useState} from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import {View, Text, TextInput, TouchableOpacity,
     StyleSheet, Alert} from 'react-native';
@@ -9,7 +10,7 @@ export default function login({navigation}) {
 
     async function fazerLogin(){
         try{
-            const resposta = await fetch('http://172.20.90.117:3000/login', {
+            const resposta = await fetch('http://192.168.1.21:3000/login', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -23,9 +24,18 @@ export default function login({navigation}) {
 
             console.log(dados);
 
-            if(dados.sucesso){
+            if(resposta.ok && dados.sucesso && dados.data){
+                const usuario = {
+                    id: dados.data.id,
+                    nome: dados.data.nome,
+                    email: dados.data.email,
+                };
+
+                await AsyncStorage.setItem('usuario', JSON.stringify(usuario));
                 Alert.alert('Sucesso', 'Login realizado com sucesso');
-                //navigation.navigate('Home');
+                navigation.replace('Home', { usuario });
+            } else {
+                Alert.alert('Erro', dados.mensagem || 'Email ou senha inválidos');
             }
 
         }catch(error){
@@ -38,7 +48,7 @@ export default function login({navigation}) {
 
         <View style={styles.container}>
         
-            <Text style={styles.container}>Login</Text>
+            <Text style={styles.titulo}>Login</Text>
 
             <TextInput
                 style={styles.input}
@@ -55,12 +65,12 @@ export default function login({navigation}) {
                 secureTextEntry={true}
             />
 
-            <TouchableOpacity style={styles.button} onPress={fazerLogin}>
-                <Text style={styles.buttonText}>Entrar</Text>
+            <TouchableOpacity style={styles.botao} onPress={fazerLogin}>
+                <Text style={styles.textoBotao}>Entrar</Text>
             </TouchableOpacity>
 
-            <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('Cadastro')}>
-                <Text style={styles.buttonText}>Cadastrar</Text>
+            <TouchableOpacity style={styles.botao} onPress={() => navigation.navigate('Cadastro')}>
+                <Text style={styles.textoBotao}>Cadastrar</Text>
             </TouchableOpacity> 
         </View>
     )

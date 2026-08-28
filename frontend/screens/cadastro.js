@@ -10,9 +10,14 @@ export default function Cadastro({navigation}) {
     const [senha, setSenha] = useState('');
 
     async function cadastrarUsuario() {
+      if (!nome.trim() || !email.trim() || !senha) {
+        Alert.alert('Atenção', 'Preencha nome, email e senha.');
+        return;
+      }
+
         try {
             const resposta = 
-            await fetch('http://172.20.90.117:3000/usuarios', {
+            await fetch('http://192.168.1.21:3000/usuarios', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -22,15 +27,22 @@ export default function Cadastro({navigation}) {
             
             const dados = await resposta.json();
 
-            Alert.alert(dados.mensagem);
-        
+            if (!resposta.ok) {
+              Alert.alert('Erro', dados.mensagem || 'Não foi possível cadastrar o usuário.');
+              return;
+            }
+
+            Alert.alert('Sucesso', dados.mensagem || 'Usuário cadastrado com sucesso.', [
+              { text: 'OK', onPress: () => navigation.replace('login') }
+            ]);
+
             setNome('');
             setEmail('');
             setSenha('');
-    } catch (erro) {
-        Alert.alert('Erro ao cadastrar usuário');
-    }
-}
+          } catch (erro) {
+            Alert.alert('Erro', 'Não foi possível conectar à API. Verifique se o backend está iniciado.');
+          }
+        }
 
 const styles = StyleSheet.create({
   container: {

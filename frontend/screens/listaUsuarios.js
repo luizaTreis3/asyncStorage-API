@@ -1,10 +1,16 @@
 import { useState} from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { View, Text, TouchableOpacity, 
     StyleSheet, ScrollView} from 'react-native';
 
-export default function listaUsuarios(){
+export default function ListaUsuarios({ navigation, route }){
     const [usuarios, setUsuarios] = useState([]);
+
+    async function sair() {
+        await AsyncStorage.removeItem('usuario');
+        navigation.replace('login');
+    }
 
     async function buscarUsuarios() {
         try {
@@ -20,6 +26,15 @@ export default function listaUsuarios(){
 }
 return(
     <View style={styles.container}>
+        <Text style={styles.titulo}>Olá, {route.params?.usuario?.nome || 'usuário'}!</Text>
+
+        <TouchableOpacity
+            style={styles.botaoSair}
+            onPress={sair}
+            >
+                <Text style={styles.textoBotao}>Sair</Text>
+        </TouchableOpacity>
+
         <TouchableOpacity
             style={styles.botao}
             onPress={buscarUsuarios}
@@ -50,6 +65,17 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         padding: 20
+    },
+    titulo: {
+        fontSize: 24,
+        fontWeight: 'bold',
+        marginBottom: 20
+    },
+    botaoSair: {
+        backgroundColor: '#DC3545',
+        padding: 12,
+        borderRadius: 5,
+        marginBottom: 20
     },
     botao: {
         backgroundColor: '#007AFF',

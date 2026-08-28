@@ -65,15 +65,31 @@ app.post('/login', (req, res) => {
 
         const usuario = resultado[0];
 
+        if (!usuario) {
+            return res.status(401).json({
+                sucesso: false,
+                mensagem: 'Email ou senha inválidos',
+            });
+        }
+
         const senhaCorreta = await bcrypt.compare(senha, usuario.senha);
 
         if(senhaCorreta){
             return res.json({
                 sucesso: true,
                 mensagem: 'Login bem-sucedido',
-                data: usuario
+                data: {
+                    id: usuario.id,
+                    nome: usuario.nome,
+                    email: usuario.email,
+                }
             });
         }
+
+        return res.status(401).json({
+            sucesso: false,
+            mensagem: 'Email ou senha inválidos',
+        });
     });
 });
 
