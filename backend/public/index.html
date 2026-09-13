@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Upload de Imagens</h1>
+
+    <form id="uploadForm" enctype="multipart/form-data">
+
+        <input 
+            type="file" 
+            id="arquivo" 
+            name="arquivo" 
+            accept="image/*" 
+            required
+        >
+
+        <button type="submit">Enviar</button>
+
+    </form>
+
+    <h2>Imagens Enviadas</h2>
+
+    <div id="galeria"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
