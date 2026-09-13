@@ -3,7 +3,7 @@ const mysql = require('mysql2');
 const conexao = mysql.createConnection({
     host: 'localhost',
     user: 'root',
-    password: '', //pode ser vazio ''
+    password: '', 
     database: 'escola_app'
 });
 
