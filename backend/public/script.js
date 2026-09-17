@@ -22,7 +22,6 @@ async function carregarImagens() {
     });
 }
 
-
 // Envia o arquivo para o servidor
 document.getElementById('uploadForm').addEventListener('submit', async (e) => {
 

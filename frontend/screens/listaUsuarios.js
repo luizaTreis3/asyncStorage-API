@@ -15,7 +15,7 @@ export default function ListaUsuarios({ navigation, route }){
     async function buscarUsuarios() {
         try {
             const resposta = await fetch(
-                'http://172.20.90.117:3000/usuarios'
+                'http://192.168.1.21:3000/usuarios'
             );
             const dados = await resposta.json();
             setUsuarios(dados);
